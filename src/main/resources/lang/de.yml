@@ -176,8 +176,8 @@ mail:
 perk:
   chat:
     gain-perk: "<white>[<green>Perk<white>]<gray> Du hast den Perk <green><perk></green> freigeschaltet. Aktiviere ihn mit <green><click:suggest_command:'/perks'><hover:show_text:'<gray>Klicke,um das Menü zu öffnen'>/perks</hover></click></green>"
-    activate-perk: "<white>[<green>Perk<white>]<gray> Du hast den Perk <green><perk></green> aktiviert"
-    disable-perk: "<white>[<green>Perk<white>]<gray> Du hast den Perk <green><perk></green> deaktiviert"
+    activate: "<white>[<green>Perk<white>]<gray> Du hast den Perk <green><perk></green> aktiviert"
+    disable: "<white>[<green>Perk<white>]<gray> Du hast den Perk <green><perk></green> deaktiviert"
   gui:
     confirmation:
       accept: "Akzeptiere, um den Perk-Gutschein einzulösen"

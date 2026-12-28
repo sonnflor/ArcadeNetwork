@@ -1,10 +1,33 @@
 database:
-  host: localhost
+  host: 172.18.0.1
   port: 3306
   database: arcadenetwork
   username: mcuser
-  password: T(cZ<EjxiB-U?8P
+  password: a-bsdciisMOLIa-cdsb12das
 forbidden_words: ["hurensohn","spast","käsiger michael"]
+servers:
+  lobby:
+    port: 25566
+    name: "Lobby"
+  aa:
+    port: 25567
+    name: "Arcade Attack"
+  citybuild:
+    port: 25568
+    name: "Citybuild"
+  farming:
+    port: 25569
+    name: "Farming"
+  minigames:
+    port: "25570"
+    name: "Mini-Games"
+  sonnflors:
+    port: 25571
+    name: "Kreativ Server"
+  test:
+    port: 25572
+    name: "Test Server"
+
 features:
   coins:
     active: true

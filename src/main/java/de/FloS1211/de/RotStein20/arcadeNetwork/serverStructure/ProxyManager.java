@@ -4,20 +4,35 @@ import com.google.common.io.ByteArrayDataOutput;
 import com.google.common.io.ByteStreams;
 import de.FloS1211.de.RotStein20.arcadeNetwork.ArcadeNetwork;
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ProxyManager {
+  private static final Map<Integer, String> portToNameMap = new HashMap<>();
+
+  public static void loadServers(FileConfiguration config) {
+    portToNameMap.clear();
+    ConfigurationSection serversSection = config.getConfigurationSection("servers");
+
+    if (serversSection == null) return;
+
+    for (String key : serversSection.getKeys(false)) {
+      int port = serversSection.getInt(key + ".port");
+      String name = serversSection.getString(key + ".name");
+
+      if (port != 0 && name != null) {
+        portToNameMap.put(port, name);
+      }
+    }
+  }
+
+  // Deine gewünschte Funktion: Port -> Servername
   public static String getServerName() {
-    Map<Integer,String> serverMap = new HashMap<>();
-    serverMap.put(11140, "Arcade Attack");
-    serverMap.put(11141, "Citybuild");
-    serverMap.put(11142, "Farming");
-    serverMap.put(11143, "Lobby");
-    serverMap.put(11144, "Kreativ Server");
-    return serverMap.get(Bukkit.getPort());
+    return portToNameMap.getOrDefault(Bukkit.getPort(), "Unbekannter Server");
   }
 
   public static void teleportToServer(Player player, String server) {

@@ -312,6 +312,7 @@ public class FeatureInitializer {
         if (enabled) {
             if (featureManager.getState("proxy")) {
                 Bukkit.getPluginManager().registerEvents(new TabListManager(), plugin);
+                ProxyManager.loadServers(plugin.getConfig());
             }
 
             Bukkit.getPluginManager().registerEvents(new CustomGuiHolder(), plugin);

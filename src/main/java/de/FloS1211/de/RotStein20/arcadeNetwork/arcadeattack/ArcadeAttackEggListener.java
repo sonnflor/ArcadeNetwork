@@ -82,7 +82,7 @@ public class ArcadeAttackEggListener implements Listener {
           for (ItemStack item : inv.getContents()) {
             if (item!=null) {
               if (item.getType().equals(Material.DRAGON_EGG)) {
-                player.getWorld().spawnParticle(Particle.TRIAL_SPAWNER_DETECTION_OMINOUS, player.getLocation().add(0, 2.2, 0), 75, 0.5, 1.5, 0.5, 0, new Particle.DustOptions(Color.fromRGB(170, 0, 255), 1F));
+                player.getWorld().spawnParticle(Particle.TRIAL_SPAWNER_DETECTION_OMINOUS, player.getLocation().add(0, 2.2, 0), 75, 0.5, 1.5, 0.5, 0);
               }
             }
           }
