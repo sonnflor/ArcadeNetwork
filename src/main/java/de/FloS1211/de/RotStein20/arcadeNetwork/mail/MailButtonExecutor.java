@@ -49,7 +49,7 @@ public class MailButtonExecutor implements GuiButtonExecutor {
         MailManager.openMail(player, gui.customData.get("postOfficeBox"),gui.customData.get("onlyFavorites").equals("true"));
       }
     } else if (buttonId.equals("sendMailButton")) {
-      MailManager.sendMail(player);
+      MailManager.openSendMailGui(player);
     } else if (buttonId.equals("inbox")) {
       MailManager.openMail(player,"inbox",gui.customData.get("onlyFavorites").equals("true"));
     } else if (buttonId.equals("outbox")) {

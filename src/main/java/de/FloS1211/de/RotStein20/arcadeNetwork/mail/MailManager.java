@@ -5,6 +5,7 @@ import de.FloS1211.de.RotStein20.arcadeNetwork.Utils;
 import de.FloS1211.de.RotStein20.arcadeNetwork.gui.Gui;
 import de.FloS1211.de.RotStein20.arcadeNetwork.gui.GuiButton;
 import de.FloS1211.de.RotStein20.arcadeNetwork.gui.GuiButtonType;
+import de.FloS1211.de.RotStein20.arcadeNetwork.rank.RankManager;
 import de.FloS1211.de.RotStein20.arcadeNetwork.serverStructure.DatabaseManager;
 import de.FloS1211.de.RotStein20.arcadeNetwork.serverStructure.LanguageManager;
 import de.FloS1211.de.RotStein20.arcadeNetwork.serverStructure.SQLTable;
@@ -30,7 +31,7 @@ import java.util.concurrent.TimeUnit;
 
 public class MailManager {
   @SuppressWarnings("UnstableApiUsage")
-  public static void sendMail(Player sender) {
+  public static void openSendMailGui(Player sender) {
     List<DialogBody> bodyContent = List.of(
         DialogBody.plainMessage(LanguageManager.get(sender, "mail.gui.send.caption-inputs"))
     );
@@ -45,35 +46,7 @@ public class MailManager {
         .action(
             DialogAction.customClick(
                 (DialogResponseView view, Audience audience) -> {
-                  String caption = view.getText("input_caption");
-                  String message = view.getText("input_message");
-                  String targetName = view.getText("input_target");
-                  if (caption == null || caption.isBlank() || message == null || message.isBlank() || targetName == null || targetName.isBlank()) {
-                    if (audience instanceof Player player) {
-                      LanguageManager.send(player, "mail.chat.wrong-inputs");
-                    }
-                    return;
-                  }
-                  OfflinePlayer target = Bukkit.getOfflinePlayer(targetName);
-                  if (!target.hasPlayedBefore() && !target.isOnline()) {
-                    if (audience instanceof Player player) {
-                      LanguageManager.send(player,"general.chat.invalid-player");
-                    }
-                    return;
-                  }
-                  Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-                  long millis = timestamp.getTime();
-                  int days = (int) TimeUnit.MILLISECONDS.toDays(millis);
-                  DatabaseManager.executeSQL("INSERT INTO mail (uuidSender, uuidTarget, unixDay, message, caption) VALUES (?,?,?,?,?)", List.of(sender.getUniqueId().toString(), target.getUniqueId().toString(),days, message, caption));
-                  if (audience instanceof Player player) {
-                    LanguageManager.send(sender, "mail.chat.sent", "target", target.getName(), "caption", caption);
-                    if (target.isOnline()) {
-                      LanguageManager.send(target.getPlayer(), "mail.chat.received", "sender", sender.getName(), "caption", caption);
-                    }
-                    Bukkit.getScheduler().runTaskLater(ArcadeNetwork.getInstance(), () -> {
-                      openMail(player, "outbox",false);
-                    }, 1L);
-                  }
+                  sendMail(sender, audience, view);
                 },
                 ClickCallback.Options.builder().build()
             )
@@ -91,6 +64,50 @@ public class MailManager {
     );
     sender.showDialog(dialog);
   }
+
+  @SuppressWarnings("UnstableApiUsage")
+  public static void sendMail(Player sender, Audience audience, DialogResponseView view) {
+    String caption = view.getText("input_caption");
+    String message = view.getText("input_message");
+    String targetName = view.getText("input_target");
+    if (caption == null || caption.isBlank() || message == null || message.isBlank() || targetName == null || targetName.isBlank()) {
+      if (audience instanceof Player player) {
+        LanguageManager.send(player, "mail.chat.wrong-inputs");
+      }
+      return;
+    }
+    boolean toEveryone = targetName.equals("@everyone") && sender.isOp();
+
+    Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+    long millis = timestamp.getTime();
+    int days = (int) TimeUnit.MILLISECONDS.toDays(millis);
+    List<OfflinePlayer> targets = new ArrayList<>();
+
+    if (toEveryone) {
+      targets = Arrays.asList(Bukkit.getOfflinePlayers());
+    } else {
+      OfflinePlayer target = Bukkit.getOfflinePlayer(targetName);
+      if (!target.hasPlayedBefore() && !target.isOnline()) {
+        if (audience instanceof Player player) {
+          LanguageManager.send(player, "general.chat.invalid-player");
+        }
+        return;
+      }
+      targets.add(target);
+    }
+    for (OfflinePlayer target : targets) {
+      DatabaseManager.executeSQL("INSERT INTO mail (uuidSender, uuidTarget, unixDay, message, caption) VALUES (?,?,?,?,?)", List.of(sender.getUniqueId().toString(), target.getUniqueId().toString(), days, message, caption));
+      LanguageManager.send(sender, "mail.chat.sent", "target", target.getName(), "caption", caption);
+      if (target.isOnline()) {
+        LanguageManager.send(target.getPlayer(), "mail.chat.received", "sender", sender.getName(), "caption", caption);
+      }
+    }
+
+    Bukkit.getScheduler().runTaskLater(ArcadeNetwork.getInstance(), () -> {
+      openMail(sender, "outbox",false);
+    }, 1L);
+  }
+  
   public static void openMail(Player player, String postOfficeBox, boolean onlyFavorites) { //postOfficeBox = Postfach
     Component guiTitle = LanguageManager.get(player, "mail.gui.post-office-box.title-" + postOfficeBox);
     Gui gui = new Gui(54, guiTitle);

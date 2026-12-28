@@ -24,7 +24,7 @@ public class MailExecutor implements CommandExecutor {
         return false;
       }
       if (args[0].equalsIgnoreCase("send")) {
-        MailManager.sendMail(player);
+        MailManager.openSendMailGui(player);
       } else {
         MailManager.openMail(player, args[0], false);
       }
