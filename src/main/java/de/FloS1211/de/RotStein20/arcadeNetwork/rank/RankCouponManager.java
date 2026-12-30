@@ -37,7 +37,7 @@ public class RankCouponManager implements Listener {
     player.openInventory(
         Gui.getConfirmationGui(
             Map.of("couponName",couponName,"couponItem",config.saveToString()),
-            new NamecolorGuiButtonExecutor(),
+            new RankGuiButtonExecutor(),
             LanguageManager.getString(player, "rank.gui.confirmation.accept"),
             player
         ).buildInventory());
