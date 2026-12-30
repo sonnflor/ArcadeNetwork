@@ -39,11 +39,7 @@ public class SetRankExecutor implements CommandExecutor {
     } else if (rankType.equalsIgnoreCase("rank") || rankType.equalsIgnoreCase("extrarank")) {
       String rankName = args[2];
       try {
-        if (rankType.equalsIgnoreCase("rank")) {
-          RankManager.setRank(targetPlayer.getUniqueId().toString(),rankName);
-        } else {
-          RankManager.setRank(targetPlayer.getUniqueId().toString(),rankName);
-        }
+        RankManager.setRank(targetPlayer.getUniqueId().toString(),rankName);
         LanguageManager.send(
             commandSender,
             "rank.chat.change-sender",
