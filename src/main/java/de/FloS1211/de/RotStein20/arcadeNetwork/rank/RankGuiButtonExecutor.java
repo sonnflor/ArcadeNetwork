@@ -37,9 +37,13 @@ public class RankGuiButtonExecutor implements GuiButtonExecutor {
     }
     ItemStack item = config.getItemStack("item");
     try {
-      NamecolorManager.unlockNamecolor(player.getUniqueId().toString(), rank);
-      LanguageManager.send(player, "rank.chat.unlock-succeed", "rank", rank.replace('_',' '));
-      if (!player.getGameMode().equals(org.bukkit.GameMode.CREATIVE)) item.setAmount(item.getAmount() - 1);
+      boolean succeed = RankManager.improveRank(player.getUniqueId().toString(), rank);
+      if (succeed) {
+        LanguageManager.send(player, "rank.chat.unlock-succeed", "rank", rank.replace('_',' '));
+        if (!player.getGameMode().equals(org.bukkit.GameMode.CREATIVE)) item.setAmount(item.getAmount() - 1);
+      } else {
+        LanguageManager.send(player, "rank.chat.unlock-failed");
+      }
     } catch (IllegalArgumentException e) {
       LanguageManager.send(player, "rank.chat.critical_error");
     }

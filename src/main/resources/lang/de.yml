@@ -310,6 +310,7 @@ clan:
 rank:
   chat:
     unlock-succeed: "<white>[<green>Rang<white>]<gray> Du hast den Rang <rank> freigeschaltet"
+    unlock-failed: "<white>[<green>Rang<white>]<gray> Du hast bereits einen höheren Rang"
     critical_error: "<white>[<green>Rang<white>]<gray> Ein kritischer Fehler ist aufgetreten. Bitte informiere einen Supporter oder Admin"
     delete-sender: "<white>[<green>Rang<white>]<gray> Der Rang von <player> wurde gelöscht"
     delete-target: "<white>[<green>Rang<white>]<gray> Dein Rang wurde gelöscht"

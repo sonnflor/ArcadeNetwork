@@ -310,6 +310,7 @@ rank:
   chat:
     unlock-succeed: "<white>[<green>Rank<white>]<gray> You unlocked the rank <rank>"
     critical_error: "<white>[<green>Rank<white>]<gray> A critical error occurred. Please inform a supporter or admin"
+    unlock-failed: "<white>[<green>Rank<white>]<gray> You've already unlocked a better rank"
     delete-sender: "<white>[<green>Rank<white>]<gray> <player>'s rank has been deleted"
     delete-target: "<white>[<green>Rank<white>]<gray> Your rank has been deleted"
     change-sender: "<white>[<green>Rank<white>]<gray> <player>'s rank has been changed to <rank>"
