@@ -38,7 +38,6 @@ import de.FloS1211.de.RotStein20.arcadeNetwork.rank.SetRankExecutor;
 import de.FloS1211.de.RotStein20.arcadeNetwork.rank.SetRankTabCompleter;
 import de.FloS1211.de.RotStein20.arcadeNetwork.remoteConsole.CommandPoller;
 import de.FloS1211.de.RotStein20.arcadeNetwork.remoteConsole.FastPollingExecutor;
-import de.FloS1211.de.RotStein20.arcadeNetwork.remoteConsole.RemoteUpdateExecutor;
 import de.FloS1211.de.RotStein20.arcadeNetwork.serverStructure.*;
 import de.FloS1211.de.RotStein20.arcadeNetwork.shop.ShopConfigGuiListener;
 import de.FloS1211.de.RotStein20.arcadeNetwork.shop.ShopListener;
@@ -83,7 +82,6 @@ public class FeatureInitializer {
         initInvsee(featureManager.getState("invsee"));
         initLobby(featureManager.getState("lobby"));
         initMail(featureManager.getState("mail"));
-        initMoliMessage(featureManager.getState("molimessage"));
         initMute(featureManager.getState("mute"));
         initNameColor(featureManager.getState("namecolor"));
         initPay(featureManager.getState("pay"));
@@ -176,20 +174,6 @@ public class FeatureInitializer {
         if (enabled) {
             Bukkit.getPluginManager().registerEvents(new MailListener(), plugin);
         }
-    }
-
-    private static void initMoliMessage(boolean enabled) {
-        try {
-            plugin.saveResource("moli/notify.ps1", true);
-        } catch (Exception e) {
-            Bukkit.getLogger().severe("Konnte notify.ps1 nicht bereitstellen!");
-            e.printStackTrace();
-            return;
-        }
-
-        Bukkit.getLogger().info("Notification-System geladen!");
-
-        FeatureManager.registerCommand("molimessage", new MoliMessageExecutor(), new EmptyTabCompleter(), enabled);
     }
 
     private static void initMute(boolean enabled) {
@@ -287,18 +271,7 @@ public class FeatureInitializer {
     }
 
     private static void initRemoteCommands(boolean enabled) {
-        try {
-            plugin.saveResource("moli/update.ps1", true);
-            plugin.saveResource("moli/update.log", false);
-        } catch (Exception e) {
-            Bukkit.getLogger().severe("Konnte update.ps1 nicht bereitstellen!");
-            e.printStackTrace();
-            return;
-        }
-
         FeatureManager.registerCommand("fastpoll", new FastPollingExecutor(), new EmptyTabCompleter(), enabled);
-        FeatureManager.registerCommand("update", new RemoteUpdateExecutor(), new EmptyTabCompleter(), enabled);
-
         if (enabled) {
             CommandPoller.start();
         }

@@ -114,14 +114,6 @@ commands:
     usage: /ec (<player>) ([edit])
   clan:
     usage: /clan [create <name> (<color>)|invite <player>|delete|leave]
-  molimessage:
-    description: "An Moli: Nichts interresanntes..."
-    usage: /molimessage <message>
-    permission: ac.admin
-  update:
-    description: "Updates the lobby server"
-    usage: /update
-    permission: ac.developer
 
 permissions:
   ac.crafter:

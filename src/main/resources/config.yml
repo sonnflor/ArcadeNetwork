@@ -102,8 +102,6 @@ features:
     active: true
   clan:
     active: true
-  molimessage:
-    active: true
   invisible_itemframe:
     active: true
   xp_to_bottle:
